@@ -1,0 +1,9 @@
+{
+  "author": "Hemin",
+  "project": "AI Resume & Cover Letter Builder",
+  "signed_at": "2026-02-26T07:43:45.183744+00:00",
+  "sha256": "2399dbc585378db93e30b2ffa8d061bbe9580da0b0cf8f58290ccf98566410df",
+  "key_algorithm": "RSA-4096 / PSS / SHA-256",
+  "sig_file": "COPYRIGHT.sig",
+  "public_key": "public_key.pem"
+}

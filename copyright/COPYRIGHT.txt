@@ -1,0 +1,50 @@
+﻿================================================================================
+                       COPYRIGHT NOTICE - AI RESUME BUILDER
+================================================================================
+
+Copyright (c) 2024-2026  Hemin
+All Rights Reserved.
+
+Project     : AI Resume & Cover Letter Builder
+Author      : Hemin
+Contact     : [author contact - update via copyright_manager.py]
+Repository  : https://github.com/hemin/resume-builder
+
+--------------------------------------------------------------------------------
+                              LICENSE TERMS
+--------------------------------------------------------------------------------
+
+1. OWNERSHIP
+   This software, including all source code, design, documentation, and
+   associated assets, is the exclusive intellectual property of the Author.
+
+2. RESTRICTIONS
+   Without the Author's explicit written permission, no person or entity may:
+   - Copy, reproduce, or distribute this software or any portion of it.
+   - Modify, adapt, translate, or create derivative works.
+   - Reverse-engineer, decompile, or disassemble any component.
+   - Use this software for commercial purposes.
+   - Remove, obscure, or alter this copyright notice or any watermark.
+
+3. PERMITTED USE
+   Personal, educational, and non-commercial evaluation use is allowed
+   provided this copyright notice remains intact and unmodified in all copies.
+
+4. WARRANTY DISCLAIMER
+   THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EXPRESS
+   OR IMPLIED. THE AUTHOR DISCLAIMS ALL LIABILITY FOR DAMAGES ARISING FROM USE.
+
+5. INTEGRITY
+   This notice is cryptographically signed. Any modification without a valid
+   author-issued edit token will be detected automatically by the verification
+   system and will be rejected by the pre-commit git hook.
+
+6. WATERMARK
+   Every generated document produced by this software carries an invisible
+   and visible watermark identifying it as output of this system, owned by
+   the Author. Removal of watermarks is prohibited.
+
+--------------------------------------------------------------------------------
+        THIS FILE IS CRYPTOGRAPHICALLY PROTECTED - DO NOT EDIT MANUALLY
+        Use: python scripts/copyright_manager.py --help  for instructions.
+--------------------------------------------------------------------------------

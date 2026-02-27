@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# ============================================================
+#  .githooks/pre-commit
+#  Cryptographic Copyright Integrity — Scoped Protection
+#
+#  POLICY:
+#  • Normal code commits (no copyright/ files staged) → ALWAYS PASS
+#  • Any commit that stages files inside copyright/   → signature
+#    is verified against the STAGED content; rejected if invalid.
+#
+#  This means contributors can commit any code freely.
+#  Only changes to copyright/COPYRIGHT.txt are locked.
+# ============================================================
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+SCRIPT="$REPO_ROOT/scripts/copyright_manager.py"
+
+# ── Locate Python (Windows + Unix compatible) ───────────────
+PYTHON=""
+for candidate in \
+    "$REPO_ROOT/.venv/Scripts/python.exe" \
+    "$REPO_ROOT/.venv/bin/python" \
+    "/c/Users/hemin/AppData/Local/Programs/Python/Python313/python.exe" \
+    "$(command -v python3 2>/dev/null)" \
+    "$(command -v python 2>/dev/null)"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+        PYTHON="$candidate"
+        break
+    fi
+done
+if [ -z "$PYTHON" ]; then
+    echo "  [pre-commit] ERROR: Python not found. Install Python 3 and retry."
+    exit 1
+fi
+
+# ── Detect whether any copyright/ files are staged ─────────
+COPYRIGHT_STAGED=$(git diff --cached --name-only | grep -E "^copyright/" || true)
+
+if [ -z "$COPYRIGHT_STAGED" ]; then
+    # No copyright files in this commit — let it through immediately
+    exit 0
+fi
+
+# ── Copyright files ARE being staged — must verify ─────────
+echo ""
+echo "  [pre-commit] Copyright files detected in staged changes."
+echo "  [pre-commit] Verifying cryptographic signature ..."
+
+# Verify against staged (index) content, not just working directory
+"$PYTHON" "$SCRIPT" verify --staged
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+    echo ""
+    echo "  +----------------------------------------------------------+"
+    echo "  |  COMMIT REJECTED: copyright/ files were modified without  |"
+    echo "  |  a valid author signature.                                |"
+    echo "  |                                                           |"
+    echo "  |  Author: re-sign then re-stage:                          |"
+    echo "  |    python scripts/copyright_manager.py sign \\            |"
+    echo "  |        --key /path/to/private_key.pem                    |"
+    echo "  |    git add copyright/                                    |"
+    echo "  |                                                           |"
+    echo "  |  Delegated editor: run use-token first, then ask the     |"
+    echo "  |  author to sign and re-stage.                            |"
+    echo "  +----------------------------------------------------------+"
+    echo ""
+    exit 1
+fi
+
+echo "  [pre-commit] Copyright integrity: VALID - commit accepted."
+echo ""
+exit 0

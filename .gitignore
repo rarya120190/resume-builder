@@ -1,0 +1,88 @@
+
+# ==============================================================
+#  .gitignore — AI Resume Builder
+# ==============================================================
+
+# ---- Copyright protection system -----------------------------
+# Private key — NEVER commit
+resume_builder_PRIVATE_KEY.pem
+*_PRIVATE_KEY.pem
+# Used-tokens ledger (security-sensitive nonces)
+copyright/.used_tokens.json
+
+# ---- Python --------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+*.cover
+
+# ---- Environment & secrets -----------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ---- Backend runtime dirs ------------------------------------
+backend/generated/
+backend/uploads/
+backend/.venv/
+backend/venv/
+backend/env/
+
+# ---- Node / Frontend -----------------------------------------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+*.local
+
+# ---- Dependency lock files (keep package-lock, not node_modules)
+# npm/pnpm lock files are fine to commit; node_modules is not
+# (already excluded above)
+
+# ---- Logs & temp ---------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.tmp/
+tmp/
+
+# ---- IDE / Editor --------------------------------------------
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ---- OS ------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
